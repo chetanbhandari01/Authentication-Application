@@ -46,5 +46,68 @@ This project implements secure user authentication with email verification, pass
 - **React Router DOM**
 - **Context API** (Auth state)
 
+## 📂 Project Structure
+
+Authentication/
+├── server/
+│ ├── src/
+│ │ ├── controllers/
+│ │ ├── middlewares/
+│ │ ├── routes/
+│ │ ├── utils/
+│ │ └── app.js
+│ └── server.js
+│
+├── client/
+│ ├── src/
+│ │ ├── api/
+│ │ ├── auth/
+│ │ ├── pages/
+│ │ └── App.jsx
+│ └── main.jsx
+│
+└── README.md
 
 
+
+
+## 🔐 API Routes
+
+### Public Routes (No JWT Required)
+- `POST /register`
+- `POST /login`
+- `POST /verify-email/:verificationToken`
+- `POST /refresh-token`
+- `POST /forgot-password`
+- `POST /reset-password/:resetToken`
+
+### Protected Routes (JWT Required)
+- `POST /logout`
+- `POST /current-user`
+- `POST /change-password`
+- `POST /resend-email-verification`
+
+---
+
+## 🧠 Authentication Flow
+
+1. User registers → verification email sent
+2. User verifies email via token
+3. User logs in → JWT stored in **httpOnly cookie**
+4. Protected routes validated using `verifyJWT` middleware
+5. Refresh token used for session continuity
+
+---
+
+## ⚙️ Environment Variables
+
+Create a `.env` file in `server/`:
+
+```env
+PORT=5000
+MONGO_URI=your_database_url
+ACCESS_TOKEN_SECRET=your_access_secret
+REFRESH_TOKEN_SECRET=your_refresh_secret
+EMAIL_USER=your_email
+EMAIL_PASS=your_email_password
+CLIENT_URL=http://localhost:5173
