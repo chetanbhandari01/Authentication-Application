@@ -48,7 +48,8 @@ This project implements secure user authentication with email verification, pass
 
 ## 📂 Project Structure
 
-Authentication/
+Authentication/ 
+
 ├── server/
 │ ├── src/
 │ │ ├── controllers/
@@ -105,9 +106,16 @@ Create a `.env` file in `server/`:
 
 ```env
 PORT=5000
+CORS_ORIGIN=*
 MONGO_URI=your_database_url
 ACCESS_TOKEN_SECRET=your_access_secret
+ACCESS_TOKEN_EXPIRY
 REFRESH_TOKEN_SECRET=your_refresh_secret
-EMAIL_USER=your_email
-EMAIL_PASS=your_email_password
-CLIENT_URL=http://localhost:5173
+REFRESH_TOKEN_EXPIRY
+MAILTRAP_SMTP_HOST
+MAILTRAP_SMTP_PORT
+MAILTRAP_SMTP_USER
+MAILTRAP_SMTP_PASS
+FORGOT_PASSWORD_REDIRECT_URL
+CLIENT_URL=http://localhost:XXXX
+
